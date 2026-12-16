@@ -1,0 +1,42 @@
+[
+	{
+		"title": "Cool Down",
+		"tags": "",
+		"body": "A buff to decrease your tanks firing cooldown",
+		"position": {
+			"x": 297,
+			"y": 178
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Defense",
+		"tags": "",
+		"body": "A buff to increase your health",
+		"position": {
+			"x": 81,
+			"y": 173
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Speed",
+		"tags": "",
+		"body": "A Buff to increase your speed",
+		"position": {
+			"x": 510,
+			"y": 171
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Damage",
+		"tags": "",
+		"body": "A buff to increase the amount of damadge you do",
+		"position": {
+			"x": 296,
+			"y": 389
+		},
+		"colorID": 0
+	}
+]
