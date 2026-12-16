@@ -1,0 +1,42 @@
+[
+	{
+		"title": "Start",
+		"tags": "",
+		"body": "This is a Sign\nyou read them by pressing \"E\"\nSigns Often Display Information\nthere are 2 types of signs there\nWood signs display info about where you are\nSpecial signs display info about your journey \nBe sure to read any signs you see\nGood luck Solider \n-The Boss\n<End>",
+		"position": {
+			"x": 382,
+			"y": 84
+		},
+		"colorID": 6
+	},
+	{
+		"title": "Story",
+		"tags": "",
+		"body": "Worbit and his army have taken over the land\nyou and your allies have been order to find Worbit and end the war\nGood luck Solider \n-The Boss\n<End>",
+		"position": {
+			"x": 733,
+			"y": 99
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Cave Story",
+		"tags": "",
+		"body": "This cave was used as a secret path for worbits forces before they forgot about it \nConvienient \n-The Boss\n<End>",
+		"position": {
+			"x": 2,
+			"y": 79
+		},
+		"colorID": 0
+	},
+	{
+		"title": "Cave signs",
+		"tags": "",
+		"body": "Secret cave pass\n<End>",
+		"position": {
+			"x": -13,
+			"y": -157
+		},
+		"colorID": 0
+	}
+]
