@@ -1,192 +1,104 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8"/>
-    <link rel="manifest" href="manifest.webmanifest">
-
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-    <meta name="theme-color" content="#000000" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-	<style>
-		body {
-			margin: 0;
-			padding: 0;
-			background-color: #000000;
-            overflow: hidden;
-		}
-        #canvasArea {
-            margin-left: auto;
-            margin-right: auto;
-            overflow: hidden;
-        }
-
-        
-	</style>
-    <!-- Libs and GDJS core files : -->
-		<script src="libs/jshashtable.js" crossorigin="anonymous"></script>
-	<script src="logger.js" crossorigin="anonymous"></script>
-	<script src="gd.js" crossorigin="anonymous"></script>
-	<script src="libs/rbush.js" crossorigin="anonymous"></script>
-	<script src="AsyncTasksManager.js" crossorigin="anonymous"></script>
-	<script src="inputmanager.js" crossorigin="anonymous"></script>
-	<script src="inputfocusmanager.js" crossorigin="anonymous"></script>
-	<script src="jsonmanager.js" crossorigin="anonymous"></script>
-	<script src="Model3DManager.js" crossorigin="anonymous"></script>
-	<script src="ResourceLoader.js" crossorigin="anonymous"></script>
-	<script src="ResourceCache.js" crossorigin="anonymous"></script>
-	<script src="timemanager.js" crossorigin="anonymous"></script>
-	<script src="polygon.js" crossorigin="anonymous"></script>
-	<script src="runtimeobject.js" crossorigin="anonymous"></script>
-	<script src="profiler.js" crossorigin="anonymous"></script>
-	<script src="RuntimeInstanceContainer.js" crossorigin="anonymous"></script>
-	<script src="runtimescene.js" crossorigin="anonymous"></script>
-	<script src="scenestack.js" crossorigin="anonymous"></script>
-	<script src="force.js" crossorigin="anonymous"></script>
-	<script src="RuntimeLayer.js" crossorigin="anonymous"></script>
-	<script src="layer.js" crossorigin="anonymous"></script>
-	<script src="RuntimeCustomObjectLayer.js" crossorigin="anonymous"></script>
-	<script src="timer.js" crossorigin="anonymous"></script>
-	<script src="runtimewatermark.js" crossorigin="anonymous"></script>
-	<script src="named-easings-manager.js" crossorigin="anonymous"></script>
-	<script src="runtimegame.js" crossorigin="anonymous"></script>
-	<script src="variable.js" crossorigin="anonymous"></script>
-	<script src="variablescontainer.js" crossorigin="anonymous"></script>
-	<script src="oncetriggers.js" crossorigin="anonymous"></script>
-	<script src="runtimebehavior.js" crossorigin="anonymous"></script>
-	<script src="SpriteAnimator.js" crossorigin="anonymous"></script>
-	<script src="spriteruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="affinetransformation.js" crossorigin="anonymous"></script>
-	<script src="CustomRuntimeObjectInstanceContainer.js" crossorigin="anonymous"></script>
-	<script src="CustomRuntimeObject.js" crossorigin="anonymous"></script>
-	<script src="CustomRuntimeObject2D.js" crossorigin="anonymous"></script>
-	<script src="indexeddb.js" crossorigin="anonymous"></script>
-	<script src="events-tools/commontools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/variabletools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/runtimescenetools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/inputtools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/objecttools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/cameratools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/soundtools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/storagetools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/stringtools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/windowtools.js" crossorigin="anonymous"></script>
-	<script src="events-tools/networktools.js" crossorigin="anonymous"></script>
-	<script src="splash/gd-logo-light.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/pixi.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/pixi-filters-tools.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/runtimegame-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/runtimescene-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/layer-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/pixi-image-manager.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/pixi-bitmapfont-manager.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/spriteruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/CustomRuntimeObject2DPixiRenderer.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/DebuggerPixiRenderer.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/loadingscreen-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="pixi-renderers/pixi-effects-manager.js" crossorigin="anonymous"></script>
-	<script src="howler-sound-manager/howler.min.js" crossorigin="anonymous"></script>
-	<script src="howler-sound-manager/howler-sound-manager.js" crossorigin="anonymous"></script>
-	<script src="fontfaceobserver-font-manager/fontfaceobserver.js" crossorigin="anonymous"></script>
-	<script src="fontfaceobserver-font-manager/fontfaceobserver-font-manager.js" crossorigin="anonymous"></script>
-	<script src="Extensions/3D/Scene3DTools.js" crossorigin="anonymous"></script>
-	<script src="Extensions/AnchorBehavior/anchorruntimebehavior.js" crossorigin="anonymous"></script>
-	<script src="Extensions/BitmapText/bitmaptextruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="Extensions/BitmapText/bitmaptextruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/DebuggerTools/debuggertools.js" crossorigin="anonymous"></script>
-	<script src="Extensions/DialogueTree/bondage.js/dist/bondage.min.js" crossorigin="anonymous"></script>
-	<script src="Extensions/DialogueTree/dialoguetools.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PanelSpriteObject/panelspriteruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PanelSpriteObject/panelspriteruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PathfindingBehavior/PathTools.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PathfindingBehavior/pathfindingobstacleruntimebehavior.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PathfindingBehavior/pathfindingruntimebehavior.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PrimitiveDrawing/pixi-graphics-extras/graphics-extras.min.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PrimitiveDrawing/shapepainterruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="Extensions/PrimitiveDrawing/shapepainterruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TextObject/textruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TextObject/textruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/AbstractTileMapRuntimeObject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/TileMapBehavior.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/TileMapRuntimeManager.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/collision/TransformedTileMap.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/helper/TileMapHelper.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/pako/dist/pako.min.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/pixi-tilemap/dist/pixi-tilemap.umd.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/simpletilemapruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TileMap/tilemapruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TiledSpriteObject/tiledspriteruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TiledSpriteObject/tiledspriteruntimeobject.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TopDownMovementBehavior/topdownmovementruntimebehavior.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TweenBehavior/TweenManager.js" crossorigin="anonymous"></script>
-	<script src="Extensions/TweenBehavior/tweenruntimebehavior.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__behaviorremapper__remapfortopdown.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__firebullet__definehelperclasses-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__firebullet__firebullet.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__firebullet__rotateobjecttofacesamewayascamera-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__panelspritecontinuousbar__panelspritecontinuousbar.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__panelspritecontinuousbar__resourcebar.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__scorecounter__isingameedition-func.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__scorecounter__rollingcounter.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__scorecounter__shakeobject_positionanglescale.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__smoothcamera__smoothcamera.js" crossorigin="anonymous"></script>
-	<script src="gdjs-evtsext__topdownmovementanimator__topdownmovementanimator.js" crossorigin="anonymous"></script>
-	<script src="object-capabilities/AnimatableBehavior.js" crossorigin="anonymous"></script>
-	<script src="object-capabilities/EffectBehavior.js" crossorigin="anonymous"></script>
-	<script src="object-capabilities/FlippableBehavior.js" crossorigin="anonymous"></script>
-	<script src="object-capabilities/OpacityBehavior.js" crossorigin="anonymous"></script>
-	<script src="object-capabilities/ResizableBehavior.js" crossorigin="anonymous"></script>
-	<script src="object-capabilities/ScalableBehavior.js" crossorigin="anonymous"></script>
-	<script src="object-capabilities/TextContainerBehavior.js" crossorigin="anonymous"></script>
-	<script src="Extensions/3D/DirectionalLight.js" crossorigin="anonymous"></script>
-	<script src="Extensions/3D/HemisphereLight.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/outline-pixi-filter.js" crossorigin="anonymous"></script>
-	<script src="Extensions/Effects/pixi-filters/filter-outline.js" crossorigin="anonymous"></script>
-	<script src="code0.js" crossorigin="anonymous"></script>
-	<script src="code1.js" crossorigin="anonymous"></script>
-	<script src="code2.js" crossorigin="anonymous"></script>
-	<script src="code3.js" crossorigin="anonymous"></script>
-	<script src="code4.js" crossorigin="anonymous"></script>
-	<script src="code5.js" crossorigin="anonymous"></script>
-	<script src="code6.js" crossorigin="anonymous"></script>
-	<script src="code7.js" crossorigin="anonymous"></script>
-	<script src="code8.js" crossorigin="anonymous"></script>
-	<script src="code9.js" crossorigin="anonymous"></script>
-	<script src="data.js" crossorigin="anonymous"></script>
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TEMPLATE: copy this file to your_game/index.html, then replace every YOUR_GAME and [Your name] -->
+  <title>WORBIT WAR TANKS - Sean Smith</title>
+  <meta name="description" content="A Game of One Tank Against An Army">
+  <!-- This path works once the file is in your_game/ -->
+    <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Project page additions. Students can change these or delete them. */
+    main img { max-width: 100%; border-radius: 12px; border: none; }
+    .game-embed {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 854 / 480;   /* change to your game's width / height */
+      min-height: 300px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+    .button {
+      display: inline-block;
+      font-family: var(--mono);
+      font-weight: bold;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-right: 8px;
+    }
+  </style>
 </head>
 <body>
+  <input type="checkbox" id="dark-mode-toggle">
+  <label for="dark-mode-toggle">🌙 Dark mode</label>
 
-    
-	<script>
+  <header>
+    <h1>Worbit War Tanks</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About Me</a>
+      <a href="../work.html" aria-current="page">My Work</a>
+    </nav>
+  </header>
 
-    (function() {
-        //Check the game files were all loaded (in a preview, they can be exported
-        //again while this page is still loading them).
-        if (!gdjs.projectData) {
-            throw new Error(
-                "The game data was not loaded: some files of the game are missing or could not be read."
-            );
-        }
+  <div class="text-box-1">
+    <div class="text-box">
+      <h2>About</h2>
+      <p>Two or three sentences: what the game is about, what the player does, and what makes it fun.</p>
+    </div>
+    <br>
+    <div class="text-box">
+      <h2>Team Credits</h2>
+      <ul>
+        <li>Designer: [name]</li>
+        <li>Programmer: [name]</li>
+        <li>Art: [name or credit the asset pack]</li>
+      </ul>
+    </div>
+    <br>
+    <div class="text-box">
+      <h2>Gameplay</h2>
+      <!-- Add 3 to 5 screenshots from your game -->
+      <img src="Player_Sprite.png" alt="Describe what is happening in the screenshot">
+      <img src="Enemy_Sprite.png" alt="Describe what is happening in the screenshot">
+      <img src="Boss_Sprite.png" alt="Describe what is happening in the screenshot">
 
-        //Initialization
-        var game = new gdjs.RuntimeGame(gdjs.projectData, gdjs.runtimeGameOptions);
+    </div>
+    <br>
+    <div class="text-box">
+      <h2>Trailer</h2>
+      <iframe 
+  width="560" 
+  height="315" 
+  src="https://www.youtube.com/embed/oZ3tYsleQGw" 
+  title="YouTube video player" 
+  frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+  allowfullscreen>
+</iframe>
 
-        //Create a renderer
-        game.getRenderer().createStandardCanvas(document.body);
+    </div>
+    <br>
+    <div class="text-box">
+      <h2>Play now</h2>
+      <iframe class="game-embed" src="./game/" title="YOUR_GAME game" allowfullscreen></iframe>
+      <p>
+        <a class="button" href="./game/" target="_blank">Play in a new tab</a>
+      </p>
+    </div>
+    <br>
 
-        //Bind keyboards/mouse/touch events
-        game.getRenderer().bindStandardEvents(game.getInputManager(), window, document);
+    <p><a href="../work.html">← Back to My Work</a></p>
+  </main>
 
-        //Load all assets and start the game
-        game.loadAllAssets(function() {
-            game.startGameLoop();
-        });
-    })();
-
-	</script>
+  <footer>
+    <p>© 2026 Sean Smith · Built with HTML, CSS &amp; JS</p>
+  </footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"890e296de4ab443083747c565b7457a5","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
